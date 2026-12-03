@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handy Battle</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#210044,#7025bd);
+  color: white;
+  text-align: center;
+}
+
+header {
+  padding: 30px 10px;
+  background: #18002f;
+}
+
+h1 {
+  font-size: 35px;
+  margin: 5px;
+}
+
+.subtitle {
+  color: #d9baff;
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
+}
+
+select, input, button {
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  margin: 6px;
+}
+
+select, input {
+  background: white;
+  color: #222;
+  width: 90%;
+  max-width: 300px;
+}
+
+button {
+  background: #bd7aff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #a44cff;
+}
+
+.phones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.phone {
+  background: #ffffff18;
+  border: 1px solid #ffffff35;
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.phone .emoji {
+  font-size: 65px;
+}
+
+.phone h2 {
+  color: #e4c4ff;
+}
+
+.phone p {
+  line-height: 1.8;
+}
+
+.compare {
+  background: #ffffff18;
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+.result {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #ffe28a;
+}
+
+footer {
+  padding: 30px;
+  color: #d9baff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>📱 HANDY BATTLE</h1>
+  <p class="subtitle">Finde heraus, welches Handy besser ist!</p>
+</header>
+
+<div class="container">
+
+  <h2>🔍 Handys suchen</h2>
+
+  <input id="search" placeholder="Handy suchen..."
+  oninput="showPhones()">
+
+  <div class="phones" id="phones"></div>
+
+  <div class="compare">
+    <h2>⚔️ Handy-Vergleich</h2>
+    <p>Wähle zwei Handys aus:</p>
+
+    <select id="phone1"></select>
+    <br>
+    <select id="phone2"></select>
+    <br>
+
+    <button onclick="comparePhones()">JETZT VERGLEICHEN</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+</div>
+
+<footer>
+  HANDY BATTLE © 2026
+  <p>Vergleiche deine Lieblingshandys!</p>
+</footer>
+
+<script>
+
+const phones = [
+{
+name:"iPhone 17 Pro",
+brand:"Apple",
+emoji:"🍎",
+price:1299,
+camera:"48 MP",
+storage:"256 GB",
+battery:"3988 mAh",
+system:"iOS"
+},
+{
+name:"iPhone 16",
+brand:"Apple",
+emoji:"🍎",
+price:799,
+camera:"48 MP",
+storage:"128 GB",
+battery:"3561 mAh",
+system:"iOS"
+},
+{
+name:"Samsung Galaxy S25 Ultra",
+brand:"Samsung",
+emoji:"📱",
+price:1199,
+camera:"200 MP",
+storage:"256 GB",
+battery:"5000 mAh",
+system:"Android"
+},
+{
+name:"Samsung Galaxy S25",
+brand:"Samsung",
+emoji:"📱",
+price:899,
+camera:"50 MP",
+storage:"128 GB",
+battery:"4000 mAh",
+system:"Android"
+},
+{
+name:"Fairphone 5",
+brand:"Linux",
+emoji:"🐧",
+price:599,
+camera:"50 MP",
+storage:"256 GB",
+battery:"4200 mAh",
+system:"Android (kein Linux)"
+},
+{
+name:"PinePhone Pro",
+brand:"Linux",
+emoji:"🐧",
+price:399,
+camera:"13 MP",
+storage:"128 GB",
+battery:"3000 mAh",
+system:"Mobiles Linux"
+}
+];
+
+function showPhones() {
+ const search = document.getElementById("search").value.toLowerCase();
+ const area = document.getElementById("phones");
+
+ area.innerHTML = "";
+
+ phones.filter(p =>
+ p.name.toLowerCase().includes(search) ||
+ p.brand.toLowerCase().includes(search)
+ ).forEach(p => {
+ area.innerHTML += `
+ <div class="phone">
+ <div class="emoji">${p.emoji}</div>
+ <h2>${p.name}</h2>
+ <p>Marke: ${p.brand}</p>
+ <p>Preis: ca. ${p.price} €</p>
+ <p>Kamera: ${p.camera}</p>
+ <p>Speicher: ${p.storage}</p>
+ <p>Akku: ${p.battery}</p>
+ <p>System: ${p.system}</p>
+ </div>`;
+ });
+}
+
+function fillSelects() {
+ const a = document.getElementById("phone1");
+ const b = document.getElementById("phone2");
+
+ phones.forEach((p,i) => {
+ const option = `<option value="${i}">${p.name}</option>`;
+ a.innerHTML += option;
+ b.innerHTML += option;
+ });
+
+ b.selectedIndex = 1;
+}
+
+function comparePhones() {
+ const a = phones[document.getElementById("phone1").value];
+ const b = phones[document.getElementById("phone2").value];
+
+ if(a === b) {
+ document.getElementById("result").innerHTML =
+ "Bitte wähle zwei verschiedene Handys!";
+ return;
+ }
+
+ document.getElementById("result").innerHTML = `
+ <h3>${a.name} VS ${b.name}</h3>
+ <p>Preis: ${a.price} € VS ${b.price} €</p>
+ <p>Kamera: ${a.camera} VS ${b.camera}</p>
+ <p>Speicher: ${a.storage} VS ${b.storage}</p>
+ <p>Akku: ${a.battery} VS ${b.battery}</p>
+ <p>System: ${a.system} VS ${b.system}</p>
+ <h3>🏆 Günstiger:</h3>
+ ${a.price < b.price ? a.name : b.name}
+ `;
+}
+
+fillSelects();
+showPhones();
+
+</script>
+
+</body>
+</html>
